@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FinCalc Pro - Free online Loan EMI, Compound Interest, and Percentage calculators for smart financial planning.">
+    <title>FinCalc Pro - Smart Financial Calculators</title>
+    <!-- Google AdSense verification script yahan paste karna -->
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #f3f6fb; color: #1f2937; line-height: 1.6; }
+        header { background: #0f172a; color: #fff; padding: 20px; text-align: center; }
+        header h1 { font-size: 1.8rem; margin-bottom: 5px; }
+        header p { color: #cbd5e1; font-size: 0.95rem; }
+        .container { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .tab-btn { flex: 1; min-width: 110px; padding: 12px; border: none; background: #e2e8f0; color: #1e293b; font-weight: 600; border-radius: 8px; cursor: pointer; }
+        .tab-btn.active { background: #2563eb; color: #fff; }
+        .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        .calc-section { display: none; }
+        .calc-section.active { display: block; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+        input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+        button.calc-btn { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
+        button.calc-btn:hover { background: #1d4ed8; }
+        .result-box { margin-top: 18px; padding: 16px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; display: none; }
+        .result-box p { margin: 4px 0; font-size: 1rem; }
+        .info-section h2 { font-size: 1.25rem; margin-bottom: 10px; color: #0f172a; }
+        .info-section p { margin-bottom: 12px; font-size: 0.95rem; color: #475569; }
+        footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #64748b; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FinCalc Pro</h1>
+    <p>Fast & Accurate Financial Calculators for Everyday Planning</p>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('emi', this)">Loan / EMI</button>
+        <button class="tab-btn" onclick="openTab('compound', this)">Compound Interest</button>
+        <button class="tab-btn" onclick="openTab('percent', this)">Percentage</button>
+    </div>
+
+    <!-- Loan / EMI Calculator -->
+    <div id="emi" class="card calc-section active">
+        <div class="form-group">
+            <label for="loanAmount">Loan Amount</label>
+            <input type="number" id="loanAmount" placeholder="e.g. 500000">
+        </div>
+        <div class="form-group">
+            <label for="loanRate">Annual Interest Rate (%)</label>
+            <input type="number" step="0.01" id="loanRate" placeholder="e.g. 12">
+        </div>
+        <div class="form-group">
+            <label for="loanYears">Loan Tenure (Years)</label>
+            <input type="number" id="loanYears" placeholder="e.g. 5">
+        </div>
+        <button class="calc-btn" onclick="calcEMI()">Calculate EMI</button>
+        <div id="emiResult" class="result-box"></div>
+    </div>
+
+    <!-- Compound Interest Calculator -->
+    <div id="compound" class="card calc-section">
+        <div class="form-group">
+            <label for="ciPrincipal">Initial Investment (Principal)</label>
+            <input type="number" id="ciPrincipal" placeholder="e.g. 100000">
+        </div>
+        <div class="form-group">
+            <label for="ciRate">Annual Interest Rate (%)</label>
+            <input type="number" step="0.01" id="ciRate" placeholder="e.g. 10">
+        </div>
+        <div class="form-group">
+            <label for="ciYears">Time Period (Years)</label>
+            <input type="number" id="ciYears" placeholder="e.g. 5">
+        </div>
+        <div class="form-group">
+            <label for="ciFreq">Compounding Frequency</label>
+            <select id="ciFreq">
+                <option value="1">Annually (1x/year)</option>
+                <option value="4">Quarterly (4x/year)</option>
+                <option value="12">Monthly (12x/year)</option>
+            </select>
+        </div>
+        <button class="calc-btn" onclick="calcCI()">Calculate Growth</button>
+        <div id="ciResult" class="result-box"></div>
+    </div>
+
+    <!-- Percentage Calculator -->
+    <div id="percent" class="card calc-section">
+        <div class="form-group">
+            <label for="pctVal">Percentage (%)</label>
+            <input type="number" step="0.01" id="pctVal" placeholder="e.g. 15">
+        </div>
+        <div class="form-group">
+            <label for="pctTotal">Of Total Amount</label>
+            <input type="number" step="0.01" id="pctTotal" placeholder="e.g. 20000">
+        </div>
+        <button class="calc-btn" onclick="calcPercent()">Calculate</button>
+        <div id="pctResult" class="result-box"></div>
+    </div>
+
+    <!-- Helpful Content for Visitors & AdSense -->
+    <div class="card info-section">
+        <h2>About FinCalc Pro</h2>
+        <p>FinCalc Pro provides straightforward, browser-based financial tools to help you estimate monthly loan payments, track compound investment growth, and compute quick percentages without registration or hidden fees.</p>
+
+        <h2>How to Use These Tools</h2>
+        <p>Select a calculator tab above, enter your values, and tap Calculate. All calculations run directly on your device in real time for instant results.</p>
+
+        <h2>Privacy Policy</h2>
+        <p>FinCalc Pro does not collect, store, or share any numbers or personal data you enter into our calculators. Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads based on your browsing preferences.</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 FinCalc Pro. All rights reserved.
+</footer>
+
+<script>
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.calc-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function calcEMI() {
+        const P = parseFloat(document.getElementById('loanAmount').value);
+        const annualRate = parseFloat(document.getElementById('loanRate').value);
+        const years = parseFloat(document.getElementById('loanYears').value);
+        const box = document.getElementById('emiResult');
+
+        if (!P || !annualRate || !years || P <= 0 || annualRate <= 0 || years <= 0) {
+            box.style.display = 'block';
+            box.innerHTML = '<p>Please enter valid positive numbers in all fields.</p>';
+            return;
+        }
+
+        const r = annualRate / 12 / 100;
+        const n = years * 12;
+        const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        const totalPayment = emi * n;
+        const totalInterest = totalPayment - P;
+
+        box.style.display = 'block';
+        box.innerHTML = `
+            <p><strong>Monthly EMI:</strong> ${emi.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
+            <p><strong>Total Interest:</strong> ${totalInterest.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
+            <p><strong>Total Payment:</strong> ${totalPayment.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
+        `;
+    }
+
+    function calcCI() {
+        const P = parseFloat(document.getElementById('ciPrincipal').value);
+        const r = parseFloat(document.getElementById('ciRate').value) / 100;
+        const t = parseFloat(document.getElementById('ciYears').value);
+        const n = parseInt(document.getElementById('ciFreq').value);
+        const box = document.getElementById('ciResult');
+
+        if (!P || !r || !t || P <= 0 || r <= 0 || t <= 0) {
+            box.style.display = 'block';
+            box.innerHTML = '<p>Please enter valid positive numbers in all fields.</p>';
+            return;
+        }
+
+        const amount = P * Math.pow((1 + r / n), n * t);
+        const interest = amount - P;
+
+        box.style.display = 'block';
+        box.innerHTML = `
+            <p><strong>Future Value:</strong> ${amount.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
+            <p><strong>Total Interest Earned:</strong> ${interest.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
+        `;
+    }
+
+    function calcPercent() {
+        const pct = parseFloat(document.getElementById('pctVal').value);
+        const total = parseFloat(document.getElementById('pctTotal').value);
+        const box = document.getElementById('pctResult');
+
+        if (isNaN(pct) || isNaN(total)) {
+            box.style.display = 'block';
+            box.innerHTML = '<p>Please enter valid numbers.</p>';
+            return;
+        }
+
+        const result = (pct / 100) * total;
+        box.style.display = 'block';
+        box.innerHTML = `<p><strong>Result:</strong> ${pct}% of ${total.toLocaleString()} is <strong>${result.toLocaleString(undefined, {maximumFractionDigits: 2})}</strong></p>`;
+    }
+</script>
+
+</body>
+</html>
